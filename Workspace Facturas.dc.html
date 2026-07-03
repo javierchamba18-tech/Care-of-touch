@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div id="app-root" style="height:100vh;font-family:system-ui;color:#475569;display:flex;align-items:center;justify-content:center">
+  <div style="text-align:center">
+    <div style="width:34px;height:34px;border:3px solid #e2e8f0;border-top-color:#2563eb;border-radius:50%;margin:0 auto 12px;animation:sp 0.8s linear infinite"></div>
+    <div style="font-size:13px;color:#94a3b8">Loading invoices workspace…</div>
+  </div>
+  <style>@keyframes sp{to{transform:rotate(360deg)}}</style>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const load = (src) => new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = src; s.onload = res; s.onerror = () => rej(new Error('No cargó ' + src));
+      document.head.appendChild(s);
+    });
+    (async () => {
+      const root = document.getElementById('app-root');
+      try {
+        await load('https://unpkg.com/react@18.3.1/umd/react.production.min.js');
+        await load('https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js');
+        await load('https://unpkg.com/dayjs@1.11.10/dayjs.min.js');
+        await load('https://unpkg.com/antd@5.24.6/dist/antd.min.js');
+        await load('https://unpkg.com/@ant-design/icons@5.3.7/dist/index.umd.min.js');
+        await load('https://unpkg.com/@babel/standalone@7.24.7/babel.min.js');
+        const code = await (await fetch('facturas-app.jsx')).text();
+        const out = window.Babel.transform(code, { presets: ['react'] }).code;
+        (0, eval)(out);
+        root.style.cssText = 'height:100vh;width:100%';
+        window.ReactDOM.createRoot(root).render(window.React.createElement(window.WorkspaceApp));
+      } catch (e) {
+        root.innerHTML = '<div style="padding:40px;font-family:system-ui;color:#dc2626">Error al cargar: ' + e.message + '</div>';
+      }
+    })();
+  }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
