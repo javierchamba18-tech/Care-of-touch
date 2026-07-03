@@ -10,7 +10,7 @@
 <div id="app-root" style="height:100vh;font-family:system-ui;color:#475569;display:flex;align-items:center;justify-content:center">
   <div style="text-align:center">
     <div style="width:34px;height:34px;border:3px solid #e2e8f0;border-top-color:#2563eb;border-radius:50%;margin:0 auto 12px;animation:sp 0.8s linear infinite"></div>
-    <div style="font-size:13px;color:#94a3b8">Cargando Ant Design…</div>
+    <div style="font-size:13px;color:#94a3b8">Loading invoices workspace…</div>
   </div>
   <style>@keyframes sp{to{transform:rotate(360deg)}}</style>
 </div>
@@ -32,7 +32,7 @@ class Component extends DCLogic {
         await load('https://unpkg.com/antd@5.24.6/dist/antd.min.js');
         await load('https://unpkg.com/@ant-design/icons@5.3.7/dist/index.umd.min.js');
         await load('https://unpkg.com/@babel/standalone@7.24.7/babel.min.js');
-        const code = await (await fetch('workspace-app.jsx')).text();
+        const code = await (await fetch('facturas-app.jsx')).text();
         const out = window.Babel.transform(code, { presets: ['react'] }).code;
         (0, eval)(out);
         root.style.cssText = 'height:100vh;width:100%';
